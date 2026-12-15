@@ -6,7 +6,7 @@ ifeq ($(CONFIG_ARCH_KHAJE), y)
 endif
 # add -Wall to try to catch everything we can.
 EXTRA_CFLAGS += -Wall
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/kernel/motorola/sm6225-5.15-modules/motorola/include
+EXTRA_CFLAGS += -I$(srctree)/../sm6225-5.15-modules/motorola/include
 
 obj-m := zinitix_ztw62x_mmi.o
 
