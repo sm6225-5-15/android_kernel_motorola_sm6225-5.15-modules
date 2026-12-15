@@ -1,3 +1,10 @@
+# if building as external module, Kconfig options defined
+# externally are ignored when making the final .config file
+# so set some defaults here:
+ifeq ($(CONFIG_ARCH_KHAJE), y)
+	CONFIG_USE_MMI_CHARGER := y
+	KBUILD_OPTIONS += CONFIG_USE_MMI_CHARGER=y
+endif
 all: modules
 
 modules:

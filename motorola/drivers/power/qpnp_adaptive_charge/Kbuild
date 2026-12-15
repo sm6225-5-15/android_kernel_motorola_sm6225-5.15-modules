@@ -2,6 +2,10 @@
 EXTRA_CFLAGS += -Wall
 EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/kernel/motorola/sm6225-5.15-modules/motorola/include
 
+ifeq ($(CONFIG_ARCH_KHAJE), y)
+	CONFIG_USE_MMI_CHARGER := y
+endif
+
 ifneq ($(filter m y,$(CONFIG_USE_MMI_CHARGER)),)
 	EXTRA_CFLAGS += -DUSE_MMI_CHARGER
 	EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/kernel/motorola/sm6225-5.15-modules/motorola/drivers/power/mmi_charger
